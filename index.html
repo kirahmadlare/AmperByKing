@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMPER by King</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 96 72" role="img">
+            <path class="logo-plane" d="M9 28h45l24-15h8l-15 21 14 5v6l-30-5-17 16h-8l9-18-30-4z" />
+            <circle class="logo-head" cx="54" cy="47" r="5" />
+            <path class="logo-body" d="M54 52v12m-9 0h18m-7-9 9-8m-11 8-10-6" />
+            <path class="logo-tool" d="M69 42l10 10m-2-13 5 5-9 9-5-5z" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Aircraft Maintenance Programme Effectiveness Review</p>
+          <h1>AMPER by King</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="analyzerViewBtn" class="nav-button active" type="button">Analyzer</button>
+        <button id="guideViewBtn" class="nav-button" type="button">Guide</button>
+        <button id="themeToggleBtn" class="nav-button" type="button">Dark mode</button>
+        <button id="loadSampleBtn" type="button">Load sample</button>
+        <button id="downloadTemplateBtn" type="button">Template CSV</button>
+        <button id="exportBtn" type="button">Export results</button>
+      </div>
+    </header>
+
+    <main id="analyzerView" class="app-shell">
+      <section class="workspace">
+        <div class="upload-panel" id="dropZone">
+          <div>
+            <p class="eyebrow">Input file</p>
+            <h2>Upload AMP task performance data</h2>
+            <p>
+              Drop a CSV, TSV, or JSON file with task execution, findings, downtime,
+              and reliability fields. The file is processed locally in this browser.
+            </p>
+          </div>
+          <label class="file-button">
+            <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.json" />
+            Choose file
+          </label>
+        </div>
+
+        <div class="summary-grid" aria-live="polite">
+          <div class="metric-panel">
+            <span>Fleet Tasks</span>
+            <strong id="taskCount">0</strong>
+          </div>
+          <div class="metric-panel">
+            <span>Effective</span>
+            <strong id="effectiveCount">0</strong>
+          </div>
+          <div class="metric-panel">
+            <span>Needs Review</span>
+            <strong id="reviewCount">0</strong>
+          </div>
+          <div class="metric-panel">
+            <span>Average Index</span>
+            <strong id="averageScore">0</strong>
+          </div>
+        </div>
+
+        <section class="results-section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2>Task effectiveness ranking</h2>
+            </div>
+            <input id="searchInput" type="search" placeholder="Search task, ATA, aircraft..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>Score</th>
+                  <th>Reliability</th>
+                  <th>Task Eff.</th>
+                  <th>Cost</th>
+                  <th>Ops</th>
+                  <th>Data</th>
+                  <th>Recommendation</th>
+                  <th>Drivers</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <aside class="control-panel">
+        <section>
+          <p class="eyebrow">Risk-based score</p>
+          <h2>Adjust model</h2>
+          <div class="slider-row">
+            <label for="reliabilityWeight">Reliability</label>
+            <input id="reliabilityWeight" type="range" min="10" max="70" value="40" />
+            <output id="reliabilityWeightOut">40%</output>
+          </div>
+          <div class="slider-row">
+            <label for="taskWeight">Task</label>
+            <input id="taskWeight" type="range" min="10" max="60" value="30" />
+            <output id="taskWeightOut">30%</output>
+          </div>
+          <div class="slider-row">
+            <label for="costWeight">Cost</label>
+            <input id="costWeight" type="range" min="0" max="50" value="20" />
+            <output id="costWeightOut">20%</output>
+          </div>
+          <div class="slider-row">
+            <label for="operationalWeight">Ops</label>
+            <input id="operationalWeight" type="range" min="0" max="40" value="10" />
+            <output id="operationalWeightOut">10%</output>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Thresholds</p>
+          <div class="number-grid">
+            <label>
+              Effective score
+              <input id="effectiveThreshold" type="number" min="0" max="100" value="80" />
+            </label>
+            <label>
+              Review score
+              <input id="reviewThreshold" type="number" min="0" max="100" value="65" />
+            </label>
+            <label>
+              TDR target %
+              <input id="tdrTarget" type="number" min="90" max="100" step="0.1" value="99" />
+            </label>
+            <label>
+              Repeat defect %
+              <input id="repeatDefectLimit" type="number" min="0" max="100" value="5" />
+            </label>
+            <label>
+              NFF alert %
+              <input id="nffLimit" type="number" min="0" max="100" value="30" />
+            </label>
+            <label>
+              Significant finding %
+              <input id="significantFindingTarget" type="number" min="0" max="100" value="20" />
+            </label>
+            <label>
+              Slippage limit %
+              <input id="slippageLimit" type="number" min="0" max="100" value="5" />
+            </label>
+            <label>
+              AOG event limit
+              <input id="aogLimit" type="number" min="0" max="20" value="1" />
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Expected columns</p>
+          <ul class="column-list">
+            <li><strong>task_id</strong>, task_title, ata, aircraft</li>
+            <li>mandatory, ad_sb, criticality, flights, technical_delays, departures, technical_events</li>
+            <li>due_hours, completed_hours, due_cycles, completed_cycles, due_date, completed_date</li>
+            <li>engine_flight_hours, engine_shutdowns, flight_hours, unscheduled_removals, qpa, oem_mtbur</li>
+            <li>task_performed, tasks_with_findings, findings, significant_findings, no_fault_found, repeat_defects</li>
+            <li>maintenance_manhours, scheduled_maintenance_cost, unscheduled_maintenance_cost, aog_events</li>
+            <li>maintenance_errors, reopened_work_orders, post_check_defects, signature, cert_number, work_order</li>
+          </ul>
+        </section>
+
+        <section>
+          <p class="eyebrow">Research basis</p>
+          <p class="note">
+            The model uses a 40/30/20/10 airline scorecard: reliability, task
+            effectiveness, cost efficiency, and operational impact. Compliance
+            slippage and traceability are applied as risk penalties.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <main id="guideView" class="guide-shell" hidden>
+      <section class="guide-hero">
+        <div>
+          <p class="eyebrow">Model guide</p>
+          <h2>How AMPER by King works</h2>
+          <p>
+            The tool reviews each AMP task or ATA group as a balanced airline scorecard.
+            It does not decide airworthiness by itself. It highlights whether the task
+            is producing useful reliability outcomes, finding meaningful defects, and
+            doing so without excessive operational or cost impact.
+          </p>
+        </div>
+        <div class="formula-box">
+          <span>Default AMP Index</span>
+          <strong>40R + 30T + 20C + 10O</strong>
+          <small>Reliability + Task Effectiveness + Cost + Operational Impact</small>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Scorecard</p>
+            <h2>What each score means</h2>
+          </div>
+        </div>
+        <div class="scorecard-grid">
+          <article class="guide-card">
+            <h3>Reliability, 40%</h3>
+            <p>Checks whether fleet technical performance is improving or stable.</p>
+            <ul>
+              <li>TDR: departures without technical delay</li>
+              <li>TIR: technical events per 100 departures</li>
+              <li>IFSD: shutdowns per 1000 engine flight hours</li>
+              <li>MTBUR: actual removal interval versus OEM target</li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <h3>Task Effectiveness, 30%</h3>
+            <p>Checks whether the scheduled task is finding useful defects.</p>
+            <ul>
+              <li>Finding rate: tasks with findings divided by tasks performed</li>
+              <li>Significant findings: cracks, corrosion, leaks, limits exceeded</li>
+              <li>Repeat defects: whether the problem returns</li>
+              <li>NFF: possible task ambiguity or unnecessary troubleshooting</li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <h3>Cost, 20%</h3>
+            <p>Checks whether the task consumes reasonable cost and labour.</p>
+            <ul>
+              <li>Cost per flight hour</li>
+              <li>Maintenance man-hours per flight hour</li>
+              <li>Scheduled versus unscheduled cost share</li>
+              <li>Actual man-hours versus standard man-hours</li>
+            </ul>
+          </article>
+          <article class="guide-card">
+            <h3>Operational Impact, 10%</h3>
+            <p>Checks whether task execution is hurting the operation.</p>
+            <ul>
+              <li>AOG events and excess downtime</li>
+              <li>Cancellations</li>
+              <li>Post-escalation failures</li>
+              <li>Escalation success after interval changes</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Threshold helper</p>
+            <h2>How to read the adjustable limits</h2>
+          </div>
+        </div>
+        <div class="threshold-grid">
+          <article>
+            <span>Effective score</span>
+            <strong>80 default</strong>
+            <p>Tasks at or above this score are treated as effective unless a stronger recommendation applies.</p>
+          </article>
+          <article>
+            <span>Review score</span>
+            <strong>65 default</strong>
+            <p>Tasks below this value need investigation. Tasks between review and effective are monitored.</p>
+          </article>
+          <article>
+            <span>TDR target</span>
+            <strong>99.0%</strong>
+            <p>Technical Dispatch Reliability target. Increase it for a more demanding operation.</p>
+          </article>
+          <article>
+            <span>Repeat defect</span>
+            <strong>&lt;5%</strong>
+            <p>Higher values suggest the task or troubleshooting is not fixing the underlying defect.</p>
+          </article>
+          <article>
+            <span>NFF alert</span>
+            <strong>30%</strong>
+            <p>High no-fault-found rates may indicate unclear task instructions or unnecessary removals.</p>
+          </article>
+          <article>
+            <span>Significant finding</span>
+            <strong>&gt;20%</strong>
+            <p>Shows whether findings are meaningful enough to justify the scheduled task.</p>
+          </article>
+          <article>
+            <span>Slippage limit</span>
+            <strong>5%</strong>
+            <p>Applied as a compliance risk penalty when tasks exceed due hours, cycles, or dates.</p>
+          </article>
+          <article>
+            <span>AOG limit</span>
+            <strong>1 event</strong>
+            <p>Flags tasks whose execution or related failures create unacceptable operational disruption.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section example-layout">
+        <div class="example-copy">
+          <p class="eyebrow">Worked example</p>
+          <h2>Example: main landing gear actuator operational test</h2>
+          <p>
+            In the sample file, this task has poor TDR, high technical events,
+            low MTBUR, repeat defects, AOG impact, and post-escalation failures.
+            Even though it has some findings, the overall AMP index still falls
+            into reliability review.
+          </p>
+          <div class="example-result">
+            <span>Recommendation</span>
+            <strong>Escalate reliability review</strong>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <h3>Category scores</h3>
+          <div class="bar-row"><span>Reliability</span><div class="bar-track"><div class="bar-fill bad" style="width: 51%"></div></div><strong>51</strong></div>
+          <div class="bar-row"><span>Task Eff.</span><div class="bar-track"><div class="bar-fill watch" style="width: 75%"></div></div><strong>75</strong></div>
+          <div class="bar-row"><span>Cost</span><div class="bar-track"><div class="bar-fill watch" style="width: 58%"></div></div><strong>58</strong></div>
+          <div class="bar-row"><span>Ops</span><div class="bar-track"><div class="bar-fill bad" style="width: 30%"></div></div><strong>30</strong></div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Optional data</p>
+            <h2>The model adapts to available fields</h2>
+          </div>
+        </div>
+        <div class="flow-grid">
+          <article>
+            <strong>1. Upload data</strong>
+            <p>Use a summary by task, detailed work-order rows, or a minimal file with only finding data.</p>
+          </article>
+          <article>
+            <strong>2. Detect available KPIs</strong>
+            <p>Blank or missing columns are skipped. They are not scored as zero.</p>
+          </article>
+          <article>
+            <strong>3. Re-weight the model</strong>
+            <p>Available KPI groups are normalized so the score still reaches a 0-100 index.</p>
+          </article>
+          <article>
+            <strong>4. Show confidence</strong>
+            <p>The Data column shows scorecard coverage. Below 35% is marked preliminary.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

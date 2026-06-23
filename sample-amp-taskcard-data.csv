@@ -1,0 +1,16 @@
+task_id,task_title,ata,aircraft,mandatory,ad_sb,criticality,due_hours,completed_hours,due_cycles,completed_cycles,due_date,completed_date,standard_mh,actual_mh,planned_downtime_hours,actual_downtime_hours,findings,no_fault_found,unscheduled_removals,repeat_defects,mtbf_hours,material_standard_cost,material_actual_cost,signature,cert_number,work_order
+AMP-05-100,"24-month structural zonal inspection - lower fuselage bay",05,RP-C1001,yes,no,high,4800,4800,3200,3200,2026-04-15,2026-04-15,6.0,6.5,5.0,5.5,2,0,0,0,2400,150,165,"J Dela Cruz",AMT-10294,WO-260415-001
+AMP-05-100,"24-month structural zonal inspection - lower fuselage bay",05,RP-C1002,yes,no,high,4800,4815,3200,3210,2026-04-18,2026-04-19,6.0,7.0,5.0,6.0,1,0,0,0,2350,150,180,"R Santos",AMT-11820,WO-260419-004
+AMP-05-100,"24-month structural zonal inspection - lower fuselage bay",05,RP-C1003,yes,no,high,4800,4792,3200,3198,2026-04-22,2026-04-22,6.0,5.8,5.0,5.0,3,0,0,0,2510,150,145,"M Reyes",AMT-18422,WO-260422-002
+AMP-21-220,"Air conditioning pack filter condition inspection",21,RP-C1001,no,no,medium,1500,1495,980,978,2026-05-05,2026-05-04,1.5,1.2,1.0,1.0,4,0,0,0,3100,85,82,"A Garcia",AMT-17743,WO-260504-011
+AMP-21-220,"Air conditioning pack filter condition inspection",21,RP-C1002,no,no,medium,1500,1502,980,981,2026-05-07,2026-05-07,1.5,1.4,1.0,1.0,5,0,0,0,3250,85,88,"L Ramos",AMT-20971,WO-260507-006
+AMP-21-220,"Air conditioning pack filter condition inspection",21,RP-C1003,no,no,medium,1500,1490,980,972,2026-05-11,2026-05-10,1.5,1.3,1.0,1.0,3,0,0,0,3180,85,80,"C Navarro",AMT-16330,WO-260510-009
+AMP-27-310,"Elevator control cable tension and pulley inspection",27,RP-C1001,yes,no,high,3000,3008,2100,2101,2026-05-14,2026-05-14,3.5,4.0,2.0,2.5,1,0,0,0,1850,120,130,"P Mendoza",AMT-14209,WO-260514-003
+AMP-27-310,"Elevator control cable tension and pulley inspection",27,RP-C1002,yes,no,high,3000,3038,2100,2128,2026-05-17,2026-05-21,3.5,5.2,2.0,4.5,0,2,1,1,690,120,390,"",AMT-14209,WO-260521-010
+AMP-27-310,"Elevator control cable tension and pulley inspection",27,RP-C1003,yes,no,high,3000,3022,2100,2115,2026-05-20,2026-05-22,3.5,4.8,2.0,3.0,0,1,1,1,720,120,260,"N Villanueva",AMT-19502,WO-260522-008
+AMP-32-450,"Main landing gear actuator operational test",32,RP-C1001,yes,SB,high,6000,6030,4200,4218,2026-05-09,2026-05-11,5.0,8.5,4.0,12.0,0,3,2,2,430,350,980,"B Aquino",AMT-12018,WO-260511-015
+AMP-32-450,"Main landing gear actuator operational test",32,RP-C1002,yes,SB,high,6000,6075,4200,4255,2026-05-12,2026-05-18,5.0,9.0,4.0,14.0,1,2,2,3,395,350,1120,"",,WO-260518-007
+AMP-32-450,"Main landing gear actuator operational test",32,RP-C1003,yes,SB,high,6000,6048,4200,4230,2026-05-16,2026-05-19,5.0,7.8,4.0,9.5,0,2,1,2,460,350,820,"D Cruz",AMT-19655,
+AMP-49-080,"APU borescope inspection and oil screen check",49,RP-C1001,no,no,medium,2000,1992,1450,1440,2026-05-24,2026-05-24,4.0,4.2,3.0,3.0,2,0,0,0,1900,210,220,"F Bautista",AMT-18776,WO-260524-005
+AMP-49-080,"APU borescope inspection and oil screen check",49,RP-C1002,no,no,medium,2000,2000,1450,1452,2026-05-26,2026-05-26,4.0,4.5,3.0,3.2,1,0,0,0,2050,210,205,"S Lim",AMT-13280,WO-260526-012
+AMP-49-080,"APU borescope inspection and oil screen check",49,RP-C1003,no,no,medium,2000,2010,1450,1455,2026-05-29,2026-05-29,4.0,4.0,3.0,3.0,2,0,0,0,2120,210,215,"K Ong",AMT-15991,WO-260529-002
